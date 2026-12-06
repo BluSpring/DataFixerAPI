@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "xyz.bluspring.datafixerapi.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+      "DataFixTypesMixin",
+      "NbtUtilsMixin",
+      "PlayerMixin",
+      "StructureTemplateMixin"
+  ],
+  "client": [
+      "client.HotbarManagerMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true,
+    "conformVisibility": true
+  }
+}

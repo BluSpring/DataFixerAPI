@@ -16,7 +16,7 @@ plugins {
     id("dev.kikugie.stonecutter") version "0.9.+" // https://stonecutter.kikugie.dev/
 }
 
-val versions = listOf("1.20.1", "1.21.1", "1.21.4", "1.21.8", "26.1.2", "26.2")
+val versions = listOf("1.21.1", "1.21.4", "1.21.8", "26.1.2", "26.2", "26.3") // FIXME: support 1.20.1 and earlier
 
 stonecutter {
     centralScript = "build.gradle.kts"
@@ -24,7 +24,7 @@ stonecutter {
 
     create(rootProject) {
         versions(versions)
-        vcsVersion = "1.20.1"
+        vcsVersion = "1.21.1"
 
         branch("common")
         branch("fabric")
@@ -32,13 +32,13 @@ stonecutter {
             // NeoForge doesn't exist for <=1.20.1
             versions(versions.filter { stonecutter.eval(it, ">1.20.1") })
         }
-        branch("forge") {
-            // KLF doesn't exist for >=1.20.5, don't bother
-            versions(versions.filter { stonecutter.eval(it, "<1.20.5") })
-        }
+//        branch("forge") {
+//            // KLF doesn't exist for >=1.20.5, don't bother
+//            versions(versions.filter { stonecutter.eval(it, "<1.20.5") })
+//        }
     }
 }
 
 includeBuild("build-logic")
 
-rootProject.name = "KotlinStonecutterTemplate"
+rootProject.name = "DataFixerAPI"
