@@ -70,13 +70,6 @@ fun Project.setupCommon(module: String) {
                     requires {
                         slug = "fabric-api"
                     }
-                    requires {
-                        slug = "fabric-language-kotlin"
-                    }
-                } else if (project.path.contains("forge")) {
-                    requires {
-                        slug = "kotlin-lang-forge"
-                    }
                 }
             }
 
@@ -89,13 +82,6 @@ fun Project.setupCommon(module: String) {
                 if (module == "fabric") {
                     requires {
                         slug = "fabric-api"
-                    }
-                    requires {
-                        slug = "fabric-language-kotlin"
-                    }
-                } else if (module.contains("forge")) {
-                    requires {
-                        slug = "kotlinlangforge"
                     }
                 }
             }
