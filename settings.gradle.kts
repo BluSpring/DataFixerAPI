@@ -16,7 +16,7 @@ plugins {
     id("dev.kikugie.stonecutter") version "0.9.+" // https://stonecutter.kikugie.dev/
 }
 
-val versions = listOf("1.21.1", "1.21.4", "1.21.8", "26.1.2", "26.2", "26.3") // FIXME: support 1.20.1 and earlier
+val versions = listOf("1.20.1", "1.21.1", "1.21.4", "1.21.8", "26.1.2", "26.2", "26.3")
 
 stonecutter {
     centralScript = "build.gradle.kts"
@@ -32,10 +32,10 @@ stonecutter {
             // NeoForge doesn't exist for <=1.20.1
             versions(versions.filter { stonecutter.eval(it, ">1.20.1") })
         }
-//        branch("forge") {
-//            // KLF doesn't exist for >=1.20.5, don't bother
-//            versions(versions.filter { stonecutter.eval(it, "<1.20.5") })
-//        }
+        branch("forge") {
+            // KLF doesn't exist for >=1.20.5, don't bother
+            versions(versions.filter { stonecutter.eval(it, "<1.20.5") })
+        }
     }
 }
 

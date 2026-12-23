@@ -47,12 +47,18 @@ public class DataFixersImpl {
     }
 
     public static int getModDataVersion(CompoundTag tag, String modId) {
+        //? if >= 1.21.8 {
+        /*return tag.getCompound(MOD_DATA_VERSIONS_TAG)
+            .flatMap(e -> e.getInt(modId))
+            .orElse(0);
+        *///? } else {
         if (tag.contains(MOD_DATA_VERSIONS_TAG, CompoundTag.TAG_COMPOUND)) {
             CompoundTag versionsTag = tag.getCompound(MOD_DATA_VERSIONS_TAG);
             return versionsTag.getInt(modId);
         }
 
         return 0;
+        //? }
     }
 
     public static int getModDataVersion(Dynamic<?> tag, String modId) {

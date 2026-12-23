@@ -9,9 +9,14 @@ import com.mojang.datafixers.schemas.Schema;
 import xyz.bluspring.datafixerapi.dfu.fixers.BiomeRenameFix;
 
 import net.minecraft.util.datafix.fixes.BlockEntityRenameFix;
-import net.minecraft.util.datafix.fixes.BlockRenameFix;
 import net.minecraft.util.datafix.fixes.ItemRenameFix;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
+
+//? if >= 26.3 {
+/*import net.minecraft.util.datafix.fixes.LegacyBlockRenameFix;
+*///? } else {
+import net.minecraft.util.datafix.fixes.BlockRenameFix;
+//? }
 
 public class CommonFixers {
     private CommonFixers() {
@@ -19,7 +24,7 @@ public class CommonFixers {
     }
 
     public static void renameBlock(DataFixerBuilder builder, String name, String oldId, String newId, Schema schema) {
-        builder.addFixer(BlockRenameFix.create(schema, name, input ->
+        builder.addFixer(/*? if >= 26.3 {*//*LegacyBlockRenameFix*//*?} else {*/BlockRenameFix/*? }*/.create(schema, name, input ->
             Objects.equals(NamespacedSchema.ensureNamespaced(input), oldId) ? newId : input));
     }
 

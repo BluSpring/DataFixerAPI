@@ -26,7 +26,14 @@ public class DataFixerApi {
 
     private static final Supplier<@Nullable Schema> LATEST_VANILLA_SCHEMA = Suppliers.memoize(() -> {
         try {
-            return DataFixers.getDataFixer().getSchema(SharedConstants.getCurrentVersion().getDataVersion().getVersion());
+            var worldVersion = SharedConstants.getCurrentVersion();
+            //? if >= 1.21.8 {
+            /*int dataVersion = worldVersion.dataVersion().version();
+            *///? } else {
+            int dataVersion = worldVersion.getDataVersion().getVersion();
+            //? }
+
+            return DataFixers.getDataFixer().getSchema(dataVersion);
         } catch (Exception e) {
             DataFixerMod.LOGGER.error("Failed to initialize DataFixerAPI - Could not get latest Vanilla schema, using no-op implementation instead.", e);
             return new EmptySchema(0);
@@ -56,20 +63,19 @@ public class DataFixerApi {
         DataFixersImpl.registerFixer(modId, currentVersion, fixer);
     }
 
-    /**
-     * Builds and registers the following mod ID's fixer, so any datafixing can occur for it. I recommend using this to handle the optimize part of DFU.
-     * Note that only one fixer may be registered at a time per mod ID.
-     *
-     * @param modId The ID of the mod intended to be fixed. Do note that if you are making an addon mod intended to datafix other mods to use that other mod's ID,
-     *              rather than your own, to avoid conflicting with others.
-     * @param fixerBuilder The builder for building a datafixer.
-     * @return The builder's result as given by DFU, allows optimizations.
-     */
+    //? if <= 1.20.1 {
+    /*public static DataFixer buildAndRegisterFixers(String modId, DataFixerBuilder fixerBuilder) {
+        var result = fixerBuilder.buildUnoptimized();
+        registerFixer(modId, DataFixersImpl.getBuilderDataVersion(fixerBuilder), result);
+        return result;
+    }
+    *///? } else if >= 1.21.1 {
     public static DataFixerBuilder.Result buildAndRegisterFixers(String modId, DataFixerBuilder fixerBuilder) {
         var result = fixerBuilder.build();
         registerFixer(modId, DataFixersImpl.getBuilderDataVersion(fixerBuilder), result.fixer());
         return result;
     }
+    //? }
 
     /**
      * Checks whether the following mod ID has a fixer for it. Primarily intended for addon mods that want to create their own fixers for other mods.
