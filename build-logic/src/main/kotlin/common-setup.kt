@@ -5,6 +5,7 @@ import groovy.xml.XmlSlurper
 import groovy.xml.slurpersupport.NodeChildren
 import me.modmuss50.mpp.ModPublishExtension
 import me.modmuss50.mpp.ReleaseType
+import me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Dependency
 import org.gradle.api.file.DuplicatesStrategy
@@ -16,6 +17,7 @@ import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.*
 import org.gradle.language.jvm.tasks.ProcessResources
+import java.net.HttpURLConnection
 import java.net.URI
 
 fun Project.setupCommon(module: String) {
@@ -85,6 +87,8 @@ fun Project.setupCommon(module: String) {
                 projectId = rootProject.property("publishing.modrinth").toString()
                 accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 
+                environment = ModrinthEnvironment.CLIENT_OR_SERVER
+
                 minecraftVersions.addAll((property("supported_versions")!! as String).split(","))
 
                 if (project.path.contains("fabric")) {
@@ -107,6 +111,24 @@ fun Project.setupCommon(module: String) {
                     requires {
                         slug = "fabric-api"
                     }
+                }
+            }
+        }
+
+        tasks.named("publish") {
+            finalizedBy("publishMods")
+        }
+
+        tasks.named("publishModrinth") {
+            onlyIf {
+                try {
+                    val connection = URI.create("https://api.modrinth.com/v2/project/datafixerapi/version/${version}").toURL().openConnection() as HttpURLConnection
+                    connection.requestMethod = "GET"
+                    connection.connect()
+
+                    connection.responseCode != 200
+                } catch (_: Exception) {
+                    false
                 }
             }
         }
