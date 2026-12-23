@@ -15,6 +15,8 @@ import xyz.bluspring.datafixerapi.DataFixerMod;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.datafix.DataFixTypes;
+//? if >= 1.21.8
+//import net.minecraft.world.level.storage.ValueOutput;
 
 public class DataFixersImpl {
     public static final String MOD_DATA_VERSIONS_TAG = DataFixerMod.MOD_ID + ":data_versions";
@@ -97,6 +99,16 @@ public class DataFixersImpl {
 
         tag.put(MOD_DATA_VERSIONS_TAG, versionsTag);
     }
+
+    //? if >= 1.21.8 {
+    /*public static void attachModDataVersions(ValueOutput output) {
+        ValueOutput versionsTag = output.child(MOD_DATA_VERSIONS_TAG);
+
+        for (Map.Entry<String, DataFixerEntry> entry : fixers.entrySet()) {
+            versionsTag.putInt(entry.getKey(), entry.getValue().currentVersion());
+        }
+    }
+    *///? }
 
     public static Dynamic<?> attachModDataVersions(Dynamic<?> tag) {
         Dynamic<?> versionsTag = new Dynamic<>(tag.getOps());
