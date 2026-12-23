@@ -1,4 +1,4 @@
-modLoader="klf"
+modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT"
 issueTrackerURL="${mod_sources}/issues"
