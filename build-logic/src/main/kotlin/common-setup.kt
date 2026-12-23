@@ -98,6 +98,9 @@ fun Project.setupCommon(module: String) {
                 projectId = rootProject.property("publishing.curseforge").toString()
                 accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 
+                client = true
+                server = true
+
                 minecraftVersions.addAll((property("supported_versions")!! as String).split(","))
 
                 if (module == "fabric") {
