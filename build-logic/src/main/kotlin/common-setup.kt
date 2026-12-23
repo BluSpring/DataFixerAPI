@@ -9,6 +9,8 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.Dependency
 import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.plugins.BasePluginExtension
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.jvm.tasks.Jar
@@ -28,6 +30,25 @@ fun Project.setupCommon(module: String) {
     stonecutter.constants.match(module, "fabric", "forge", "neoforge",
         "common" // do not use lmao
     )
+
+    project.extensions.configure<PublishingExtension>("publishing") {
+        repositories {
+            maven("https://mvn.devos.one/releases") {
+                name = "devOS"
+                credentials {
+                    username = System.getenv()["MAVEN_USER"]
+                    password = System.getenv()["MAVEN_PASS"]
+                }
+            }
+        }
+
+        publications {
+            register<MavenPublication>("maven") {
+                artifactId = "${mod.id}-$module"
+                from(components.getByName("java"))
+            }
+        }
+    }
 
     if (module != "common") {
         val common = stonecutter.node.sibling("") ?: return
@@ -90,7 +111,8 @@ fun Project.setupCommon(module: String) {
         tasks.named<Jar>("jar") {
             duplicatesStrategy = DuplicatesStrategy.EXCLUDE
             from(zipTree(commonProj.tasks.named<Jar>("jar").get().archiveFile))
-            archiveClassifier = "dev"
+            if (module != "common")
+                archiveClassifier = "dev"
         }
 
         tasks.named<Jar>("sourcesJar") {
